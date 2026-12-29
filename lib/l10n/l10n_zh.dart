@@ -738,6 +738,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liveConnections => '实时连接';
 
   @override
+  String get rankTitle => '实时排行';
+
+  @override
+  String get rankSession => '本次累计';
+
+  @override
+  String get rankLive => '实时';
+
+  @override
+  String get rankSource => '来源 IP';
+
+  @override
+  String get rankNode => '出口节点';
+
+  @override
+  String get rankAll => '逐条连接';
+
+  @override
+  String get rankUpRate => '上传速度';
+
+  @override
+  String get rankDownRate => '下载速度';
+
+  @override
+  String get rankAscending => '升序';
+
+  @override
+  String get rankDescending => '降序';
+
+  @override
+  String get rankOpened => '最近建立';
+
+  @override
+  String get rankCount => '连接数';
+
+  @override
+  String get rankClose => '断开匹配连接';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return '确定断开“$target”当前匹配的 $count 条活动连接？传输可能中断，应用仍可重连。';
+  }
+
+  @override
+  String get rankRecentOnly => '明细只保留活动连接和最近关闭的连接，更早的流量已计入累计。';
+
+  @override
+  String get rankLiveHint => '仅活动连接 · 每秒刷新';
+
+  @override
+  String get rankHistoryHint => '自内核连接起累计 · 每秒刷新';
+
+  @override
   String get speed => '速度';
 
   @override

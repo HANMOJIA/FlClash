@@ -741,6 +741,59 @@ class AppLocalizationsJa extends AppLocalizations {
   String get liveConnections => 'リアルタイム接続';
 
   @override
+  String get rankTitle => 'リアルタイム順位';
+
+  @override
+  String get rankSession => '今回の累計';
+
+  @override
+  String get rankLive => 'リアルタイム';
+
+  @override
+  String get rankSource => '送信元 IP';
+
+  @override
+  String get rankNode => '出口ノード';
+
+  @override
+  String get rankAll => '接続ごと';
+
+  @override
+  String get rankUpRate => '上り速度';
+
+  @override
+  String get rankDownRate => '下り速度';
+
+  @override
+  String get rankAscending => '昇順';
+
+  @override
+  String get rankDescending => '降順';
+
+  @override
+  String get rankOpened => '最終接続';
+
+  @override
+  String get rankCount => '接続数';
+
+  @override
+  String get rankClose => '該当接続を切断';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return '「$target」に該当する $count 件の接続を切断しますか？通信が中断され、アプリが再接続する場合があります。';
+  }
+
+  @override
+  String get rankRecentOnly => '明細には接続中と最近終了した接続のみ表示されます。以前の通信量も累計に含まれます。';
+
+  @override
+  String get rankLiveHint => '接続中のみ · 毎秒更新';
+
+  @override
+  String get rankHistoryHint => 'コア接続からの累計 · 毎秒更新';
+
+  @override
   String get speed => '速度';
 
   @override

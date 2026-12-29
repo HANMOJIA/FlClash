@@ -758,6 +758,60 @@ class AppLocalizationsRu extends AppLocalizations {
   String get liveConnections => 'Активные соединения';
 
   @override
+  String get rankTitle => 'Рейтинг в реальном времени';
+
+  @override
+  String get rankSession => 'За сеанс';
+
+  @override
+  String get rankLive => 'Сейчас';
+
+  @override
+  String get rankSource => 'IP источника';
+
+  @override
+  String get rankNode => 'Выходной узел';
+
+  @override
+  String get rankAll => 'По соединениям';
+
+  @override
+  String get rankUpRate => 'Скорость отдачи';
+
+  @override
+  String get rankDownRate => 'Скорость загрузки';
+
+  @override
+  String get rankAscending => 'По возрастанию';
+
+  @override
+  String get rankDescending => 'По убыванию';
+
+  @override
+  String get rankOpened => 'Последнее подключение';
+
+  @override
+  String get rankCount => 'Соединения';
+
+  @override
+  String get rankClose => 'Закрыть выбранные';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return 'Закрыть активные соединения для «$target» ($count)? Передачи могут прерваться. Приложения могут подключиться снова.';
+  }
+
+  @override
+  String get rankRecentOnly =>
+      'В списке только активные и недавно закрытые соединения. В итоге учтён и ранний трафик.';
+
+  @override
+  String get rankLiveHint => 'Только активные · раз в секунду';
+
+  @override
+  String get rankHistoryHint => 'С подключения ядра · раз в секунду';
+
+  @override
   String get speed => 'Скорость';
 
   @override

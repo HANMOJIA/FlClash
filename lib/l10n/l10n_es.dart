@@ -769,6 +769,60 @@ class AppLocalizationsEs extends AppLocalizations {
   String get liveConnections => 'Conexiones activas';
 
   @override
+  String get rankTitle => 'Clasificación en vivo';
+
+  @override
+  String get rankSession => 'Esta sesión';
+
+  @override
+  String get rankLive => 'En vivo';
+
+  @override
+  String get rankSource => 'IP de origen';
+
+  @override
+  String get rankNode => 'Nodo de salida';
+
+  @override
+  String get rankAll => 'Por conexión';
+
+  @override
+  String get rankUpRate => 'Velocidad de subida';
+
+  @override
+  String get rankDownRate => 'Velocidad de descarga';
+
+  @override
+  String get rankAscending => 'Ascendente';
+
+  @override
+  String get rankDescending => 'Descendente';
+
+  @override
+  String get rankOpened => 'Última conexión';
+
+  @override
+  String get rankCount => 'Conexiones';
+
+  @override
+  String get rankClose => 'Desconectar coincidencias';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return '¿Cerrar las conexiones activas de «$target» ($count)? Se pueden interrumpir las transferencias. Las aplicaciones pueden reconectarse.';
+  }
+
+  @override
+  String get rankRecentOnly =>
+      'Solo se detallan las conexiones activas y recientes. El total incluye el tráfico anterior.';
+
+  @override
+  String get rankLiveHint => 'Solo activas · cada segundo';
+
+  @override
+  String get rankHistoryHint => 'Desde la conexión del núcleo · cada segundo';
+
+  @override
   String get speed => 'Velocidad';
 
   @override

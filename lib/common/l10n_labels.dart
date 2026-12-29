@@ -1,8 +1,35 @@
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/l10n/l10n.dart';
+import 'package:fl_clash/models/connection_rank.dart';
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/color.dart';
 
 import 'app_localizations.dart';
+
+extension RankDimensionLabel on RankDimension {
+  String label(AppLocalizations l) => switch (this) {
+    RankDimension.app => l.app,
+    RankDimension.host => l.domain,
+    RankDimension.source => l.rankSource,
+    RankDimension.node => l.rankNode,
+  };
+}
+
+extension RankMetricLabel on RankMetric {
+  String label(AppLocalizations l) => switch (this) {
+    RankMetric.speed => l.networkSpeed,
+    RankMetric.downRate => l.rankDownRate,
+    RankMetric.upRate => l.rankUpRate,
+    RankMetric.bytes => l.totalTraffic,
+    RankMetric.download => l.download,
+    RankMetric.upload => l.upload,
+    RankMetric.count => l.rankCount,
+    RankMetric.active => l.connectionsActive,
+    RankMetric.failed => l.connectionsFailed,
+    RankMetric.latest => l.rankOpened,
+    RankMetric.name => l.name,
+  };
+}
 
 extension PageLabelL10n on PageLabel {
   String get label {

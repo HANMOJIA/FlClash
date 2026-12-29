@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:collection/collection.dart';
 
 import 'common.dart';
+import 'connection_rank.dart';
 import 'tracker_speed_sampler.dart';
 
 /// A connection is announced before the Core stores it, so one missing from a
@@ -19,6 +20,35 @@ const _changesKept = 8192;
 enum ConnectionChangeKind { opened, changed, closed, removed }
 
 typedef ConnectionChange = ({ConnectionChangeKind kind, int id});
+
+class RankedSelection {
+  RankedSelection(ConnectionLog log, Iterable<TrackerInfo> shown, {this.group})
+    : _lineage = log.lineage,
+      _starts = {
+        for (final info in shown)
+          if (info.isActive &&
+              log[info.id]?.isActive == true &&
+              log[info.id]?.start == info.start)
+            info.id: info.start,
+      };
+
+  final Object _lineage;
+  final Map<int, DateTime> _starts;
+  final RankGroup? group;
+
+  List<int> remaining(ConnectionLog log) {
+    if (!identical(log.lineage, _lineage)) return const [];
+    final scope = group;
+    return [
+      for (final item in _starts.entries)
+        if (log[item.key] case final info?
+            when info.isActive &&
+                info.start == item.value &&
+                (scope == null || scope.dimension.keyOf(info) == scope.key))
+          item.key,
+    ];
+  }
+}
 
 class _Entry {
   /// Traffic as of the last write here; the log's arrays hold the latest.
@@ -36,6 +66,7 @@ class _Entry {
 }
 
 class _Entries {
+  final archive = RankArchive();
   final byId = <int, _Entry>{};
   final closedOrder = Queue<int>();
   _Entry? tail;
@@ -125,6 +156,9 @@ class ConnectionLog {
 
   /// A poll's slots hold only within one lineage.
   Object get lineage => _entries;
+
+  Iterable<RankEntry> archivedRanks(RankDimension dimension) =>
+      _entries.archive.rows(dimension);
 
   int get activeCount => _entries.byId.length - _entries.closedOrder.length;
 
@@ -531,6 +565,7 @@ class ConnectionLog {
       final entry = entries.byId.remove(id)!;
       _unlinkAll(entry);
       trimmed[id] = _infoOf(entry);
+      entries.archive.record(entry.info);
       if (trimmed.length > closedCapacity) {
         trimmed.remove(trimmed.keys.first);
       }

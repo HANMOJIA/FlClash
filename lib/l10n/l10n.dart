@@ -1521,6 +1521,108 @@ abstract class AppLocalizations {
   /// **'Live connections'**
   String get liveConnections;
 
+  /// No description provided for @rankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live rankings'**
+  String get rankTitle;
+
+  /// No description provided for @rankSession.
+  ///
+  /// In en, this message translates to:
+  /// **'This run'**
+  String get rankSession;
+
+  /// No description provided for @rankLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get rankLive;
+
+  /// No description provided for @rankSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source IP'**
+  String get rankSource;
+
+  /// No description provided for @rankNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit node'**
+  String get rankNode;
+
+  /// No description provided for @rankAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual connections'**
+  String get rankAll;
+
+  /// No description provided for @rankUpRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload speed'**
+  String get rankUpRate;
+
+  /// No description provided for @rankDownRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Download speed'**
+  String get rankDownRate;
+
+  /// No description provided for @rankAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get rankAscending;
+
+  /// No description provided for @rankDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get rankDescending;
+
+  /// No description provided for @rankOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Last opened'**
+  String get rankOpened;
+
+  /// No description provided for @rankCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections'**
+  String get rankCount;
+
+  /// No description provided for @rankClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect matches'**
+  String get rankClose;
+
+  /// No description provided for @rankCloseTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {count} active connection(s) for “{target}”? Transfers may stop. Apps can reconnect.'**
+  String rankCloseTip(Object count, Object target);
+
+  /// No description provided for @rankRecentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Details include active and recently closed connections only. Earlier traffic stays in the totals.'**
+  String get rankRecentOnly;
+
+  /// No description provided for @rankLiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Active connections · updates every second'**
+  String get rankLiveHint;
+
+  /// No description provided for @rankHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Since the core connected · updated every second'**
+  String get rankHistoryHint;
+
   /// No description provided for @speed.
   ///
   /// In en, this message translates to:

@@ -741,6 +741,59 @@ class AppLocalizationsKo extends AppLocalizations {
   String get liveConnections => '실시간 연결';
 
   @override
+  String get rankTitle => '실시간 순위';
+
+  @override
+  String get rankSession => '이번 세션';
+
+  @override
+  String get rankLive => '실시간';
+
+  @override
+  String get rankSource => '출발지 IP';
+
+  @override
+  String get rankNode => '출구 노드';
+
+  @override
+  String get rankAll => '개별 연결';
+
+  @override
+  String get rankUpRate => '업로드 속도';
+
+  @override
+  String get rankDownRate => '다운로드 속도';
+
+  @override
+  String get rankAscending => '오름차순';
+
+  @override
+  String get rankDescending => '내림차순';
+
+  @override
+  String get rankOpened => '최근 연결';
+
+  @override
+  String get rankCount => '연결 수';
+
+  @override
+  String get rankClose => '일치하는 연결 끊기';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return '‘$target’에 해당하는 활성 연결 $count개를 끊을까요? 전송이 중단될 수 있으며 앱이 다시 연결할 수 있습니다.';
+  }
+
+  @override
+  String get rankRecentOnly => '활성 연결과 최근 종료된 연결만 표시됩니다. 이전 트래픽도 합계에 포함됩니다.';
+
+  @override
+  String get rankLiveHint => '활성 연결 · 1초마다 갱신';
+
+  @override
+  String get rankHistoryHint => '코어 연결 이후 합계 · 1초마다 갱신';
+
+  @override
   String get speed => '속도';
 
   @override

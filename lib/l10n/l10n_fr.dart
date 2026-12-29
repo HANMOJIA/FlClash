@@ -769,6 +769,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String get liveConnections => 'Connexions en direct';
 
   @override
+  String get rankTitle => 'Classement en direct';
+
+  @override
+  String get rankSession => 'Cette session';
+
+  @override
+  String get rankLive => 'En direct';
+
+  @override
+  String get rankSource => 'IP source';
+
+  @override
+  String get rankNode => 'Nœud de sortie';
+
+  @override
+  String get rankAll => 'Par connexion';
+
+  @override
+  String get rankUpRate => 'Débit montant';
+
+  @override
+  String get rankDownRate => 'Débit descendant';
+
+  @override
+  String get rankAscending => 'Croissant';
+
+  @override
+  String get rankDescending => 'Décroissant';
+
+  @override
+  String get rankOpened => 'Dernière ouverture';
+
+  @override
+  String get rankCount => 'Connexions';
+
+  @override
+  String get rankClose => 'Fermer la sélection';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return 'Fermer les connexions actives pour « $target » ($count) ? Les transferts peuvent être interrompus. Les applications peuvent se reconnecter.';
+  }
+
+  @override
+  String get rankRecentOnly =>
+      'Seules les connexions actives et récemment fermées sont détaillées. Le total inclut le trafic antérieur.';
+
+  @override
+  String get rankLiveHint => 'Connexions actives · chaque seconde';
+
+  @override
+  String get rankHistoryHint =>
+      'Depuis la connexion du moteur · chaque seconde';
+
+  @override
   String get speed => 'Débit';
 
   @override

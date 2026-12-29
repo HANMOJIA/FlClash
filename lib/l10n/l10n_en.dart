@@ -760,6 +760,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liveConnections => 'Live connections';
 
   @override
+  String get rankTitle => 'Live rankings';
+
+  @override
+  String get rankSession => 'This run';
+
+  @override
+  String get rankLive => 'Live';
+
+  @override
+  String get rankSource => 'Source IP';
+
+  @override
+  String get rankNode => 'Exit node';
+
+  @override
+  String get rankAll => 'Individual connections';
+
+  @override
+  String get rankUpRate => 'Upload speed';
+
+  @override
+  String get rankDownRate => 'Download speed';
+
+  @override
+  String get rankAscending => 'Ascending';
+
+  @override
+  String get rankDescending => 'Descending';
+
+  @override
+  String get rankOpened => 'Last opened';
+
+  @override
+  String get rankCount => 'Connections';
+
+  @override
+  String get rankClose => 'Disconnect matches';
+
+  @override
+  String rankCloseTip(Object count, Object target) {
+    return 'Disconnect $count active connection(s) for “$target”? Transfers may stop. Apps can reconnect.';
+  }
+
+  @override
+  String get rankRecentOnly =>
+      'Details include active and recently closed connections only. Earlier traffic stays in the totals.';
+
+  @override
+  String get rankLiveHint => 'Active connections · updates every second';
+
+  @override
+  String get rankHistoryHint =>
+      'Since the core connected · updated every second';
+
+  @override
   String get speed => 'Speed';
 
   @override

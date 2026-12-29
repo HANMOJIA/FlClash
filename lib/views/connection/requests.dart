@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'capture_hosts.dart';
 import 'capture_overview.dart';
+import 'connection_rankings.dart';
 import 'http_capture.dart';
 import 'requests_connections.dart';
 import 'requests_detail_pane.dart';
@@ -518,17 +519,34 @@ class _RequestsHeader extends StatelessWidget {
             padding: EdgeInsets.symmetric(
               horizontal: context.listInsets.margin,
             ),
-            child: SegmentedControl<RequestsSegment>(
-              segments: [
-                (
-                  RequestsSegment.connections,
-                  context.appLocalizations.connections,
+            child: Row(
+              spacing: 12,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: SegmentedControl<RequestsSegment>(
+                    segments: [
+                      (
+                        RequestsSegment.connections,
+                        context.appLocalizations.connections,
+                      ),
+                      if (showsHttp) (RequestsSegment.http, 'HTTP'),
+                      (RequestsSegment.dns, 'DNS'),
+                    ],
+                    value: segment,
+                    onChanged: onChanged,
+                  ),
                 ),
-                if (showsHttp) (RequestsSegment.http, 'HTTP'),
-                (RequestsSegment.dns, 'DNS'),
+                Flexible(
+                  child: TonalButton(
+                    label: context.appLocalizations.rankTitle,
+                    onPressed: () => showNestedSheet<void>(
+                      context,
+                      builder: (_) => const ConnectionRankingsView(),
+                    ),
+                  ),
+                ),
               ],
-              value: segment,
-              onChanged: onChanged,
             ),
           ),
           switch (segment) {
