@@ -144,6 +144,55 @@ void main() {
     group: (dimension: RankDimension.app, key: 'Browser'),
   );
 
+  testWidgets('empty ranks populate, change dimension and reverse the sort', (
+    tester,
+  ) async {
+    opened.clear();
+    await show(tester, const ConnectionRankingsView());
+    expect(find.byType(NullStatus), findsOneWidget);
+    opened = [
+      _flow(1, 'Browser', bytes: 128),
+      _flow(2, 'Browser', bytes: 8192),
+    ];
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(report(tester).rows.single.active, 2);
+    await tester.tap(find.text('App'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Domain').last);
+    await tester.pumpAndSettle();
+    expect(report(tester).rows.length, 2);
+    await tester.tap(find.text('Network speed'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download').last);
+    await tester.pumpAndSettle();
+    expect(report(tester).rows.first.name, 'test2.example');
+    await tester.tap(find.byTooltip('Ascending'));
+    await tester.pumpAndSettle();
+    expect(report(tester).rows.first.name, 'test1.example');
+    opened.clear();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.byType(NullStatus), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets(
+    'a new core session invalidates the dialog even when IDs repeat',
+    (tester) async {
+      await show(tester, browser);
+      await tester.tap(find.byTooltip('Close connection'));
+      await tester.pumpAndSettle();
+      container.read(requestsProvider.notifier)
+        ..startOver()
+        ..addRequests(opened);
+      await tester.tap(find.widgetWithText(TextButton, 'Close'));
+      await tester.pumpAndSettle();
+      verifyNever(() => mocks.api.closeConnections(ids: any(named: 'ids')));
+      await finish(tester);
+    },
+  );
+
   testWidgets(
     'a group confirmation excludes the next connection and other apps',
     (tester) async {

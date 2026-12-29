@@ -542,6 +542,7 @@ class _RequestsHeader extends StatelessWidget {
                     label: context.appLocalizations.rankTitle,
                     onPressed: () => showNestedSheet<void>(
                       context,
+                      detents: const [0.9],
                       builder: (_) => const ConnectionRankingsView(),
                     ),
                   ),

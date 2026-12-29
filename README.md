@@ -17,6 +17,8 @@ A multi-platform proxy client based on the Concord core. Simple to use, open sou
 
 </div>
 
+> **Live rankings fork** · Open **Requests → Live rankings** to see active connections ranked by speed. [Windows x64 and Android ARM64 builds](https://github.com/HANMOJIA/FlClash/actions/workflows/connection-builds.yml?query=branch%3Afeature%2Fconnection-rankings) · [使用说明](README_zh_CN.md#实时排行). The release and download links elsewhere on this page point to upstream FlClash.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
