@@ -1,0 +1,95 @@
+name: Connection rankings
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/connection-rankings]
+    paths:
+      - lib/**
+      - arb/**
+      - android/**
+      - windows/**
+      - plugins/**
+      - concord
+      - pubspec.*
+      - .github/workflows/connection-builds.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rankings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    if: github.event.repository.fork
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows
+            arch: amd64
+            channel: master
+          - os: ubuntu-latest
+            platform: android
+            arch: arm64
+            channel: stable
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Enable long paths
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Fetch the CA bundle pinned by upstream
+        shell: bash
+        run: |
+          bundle=concord/assets/ca-certificates.crt
+          curl -fsSL --retry 3 -o "$bundle" https://curl.se/ca/cacert-2026-09-25.pem
+          echo "a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505  $bundle" | sha256sum -c -
+      - name: Install NASM
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          choco install nasm --no-progress -y
+          echo 'C:\Program Files\NASM' >> "$GITHUB_PATH"
+          echo 'LIBCLANG_PATH=C:\Program Files\LLVM\bin' >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ matrix.channel }}
+          flutter-version: '3.50.3'
+          cache: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache-dependency-path: concord/crates/tsnet/go/go.sum
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: nttld/setup-ndk@v1
+        if: matrix.platform == 'android'
+        id: ndk
+        with:
+          ndk-version: r28c
+          add-to-path: true
+          link-to-sdk: true
+      - uses: gradle/actions/setup-gradle@v6
+        if: matrix.platform == 'android'
+      - run: flutter pub get
+      - name: Package
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: dart tool/package.dart ${{ matrix.platform }} --arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlClash-Rankings-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 21
