@@ -538,7 +538,7 @@ class _RequestsHeader extends StatelessWidget {
                   ),
                 ),
                 Flexible(
-                  child: TonalButton(
+                  child: Chip(
                     label: context.appLocalizations.rankTitle,
                     onPressed: () => showNestedSheet<void>(
                       context,
